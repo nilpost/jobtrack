@@ -3,6 +3,14 @@
 A local-first, self-hostable Kanban tracker for a job search. Open it and it
 works — no account, no backend, no setup. Data lives in your browser.
 
+**[Try it live](https://jobs.postiusgroup.com)** and choose *Load sample data*.
+
+| Board | Metrics |
+| --- | --- |
+| ![Kanban board with sample applications](docs/screenshots/board.png) | ![Response rate, rejection rate and funnel](docs/screenshots/metrics.png) |
+
+*Screenshots use the built-in sample data.*
+
 ## Why
 
 Every job-application tracker either lives in a spreadsheet you have to
@@ -86,7 +94,7 @@ Setup instructions: [docs/self-hosting.md](docs/self-hosting.md).
 
 - Manual entry
 - CSV round-trip in jobtrack's own format (Export CSV → edit → Import CSV)
-- **[job-agent](https://github.com/nilpost/job-agent)** — reads
+- **job-agent (a separate private project)** — reads
   `job_search_tracker.csv` directly (job-agent's own 13-column format, not
   jobtrack's) and optionally `job_scraper/seen_jobs.json` for fit score,
   verdict, and work-authorization signal. job-agent finds and applies;

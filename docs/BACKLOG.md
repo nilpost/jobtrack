@@ -190,31 +190,6 @@ matches. Cheap, and it prevents acting on a stale report.
 
 ---
 
-## 4. Operational
-
-### 4.1 — Gate jobs.postiusgroup.com
-
-Blocked on the Cloudflare token gaining `Access: Apps (Read + Edit)`.
-`postius-hub/scripts/setup-access.mjs` already handles both creating and
-updating policies and refuses to run while the token is blind. Once scoped:
-dry run, then `--apply`.
-
-### 4.2 — Update the four existing Access policies
-
-`app`, `reports`, `finpal`, `codeweave` still allow the deprecated
-`nil@amsform.com`. Same blocker as 4.1. If those policies are *reusable*
-(the Zero Trust dashboard's default), they must be edited in the dashboard —
-the script detects this and says so rather than failing obscurely.
-
-### 4.3 — Not jobtrack, but noted
-
-`companion.postiusgroup.com` returns 404 and is the one failing entry in
-`verify-subdomains`. It is the Railway-hosted E-Companion, which
-`postius-hub/projects.json` explicitly says not to port or re-subdomain.
-Needs a look wherever it actually runs.
-
----
-
 ## 5. Extract the Kanban board into its own repo
 
 **Requested 2026-08-16.** The board should become a standalone, reusable
