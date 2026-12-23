@@ -23,7 +23,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { StatusBadge } from "@/components/status-badge"
-import { applicationFormSchema, type ApplicationFormValues } from "@/lib/schema"
+import {
+  applicationFormSchema,
+  type ApplicationFormInput,
+  type ApplicationFormValues,
+} from "@/lib/schema"
 import { toApplicationPatch, toFormValues } from "@/lib/applicationForm"
 import { createApplication, updateApplication, addNote, setStatus } from "@/lib/db"
 import { STATUSES, STATUS_LABELS, AUTHORIZATION_SIGNALS, type Application } from "@/lib/types"
@@ -48,7 +52,7 @@ export function ApplicationDialog({
   const isEdit = !!application
   const [newNote, setNewNote] = useState("")
 
-  const form = useForm<ApplicationFormValues>({
+  const form = useForm<ApplicationFormInput, unknown, ApplicationFormValues>({
     resolver: zodResolver(applicationFormSchema),
     defaultValues: toFormValues(application),
   })

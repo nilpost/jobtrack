@@ -32,4 +32,7 @@ export const applicationFormSchema = z.object({
     .refine((v) => !v || /^https?:\/\//i.test(v), "Must be a URL starting with http(s)://"),
 })
 
+/** What the fields hold before validation: fitScore is still raw input here. */
+export type ApplicationFormInput = z.input<typeof applicationFormSchema>
+/** What a successful submit hands back. */
 export type ApplicationFormValues = z.infer<typeof applicationFormSchema>
