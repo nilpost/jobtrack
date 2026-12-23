@@ -39,7 +39,7 @@ export function Pipeline() {
             browser.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ImportExportMenu apps={apps} />
           <Button size="sm" onClick={openCreate}>
             <Plus className="h-3.5 w-3.5" />
